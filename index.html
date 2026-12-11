@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى آلاء.. رسالة اعتذار وحب</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['Amiri', 'serif'],
+                        'tajawal': ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        'mikasa-red': '#8B1E24',
+                        'mikasa-dark': '#5C1115',
+                        'soft-blush': '#FDF6F6',
+                        'warm-cream': '#FAF3EE',
+                        'rose-gold': '#D49A9A',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'slow-zoom': 'slowZoom 22s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Smooth Scrolling & Base Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FDF6F6 0%, #FAF0EA 50%, #F5E6E4 100%);
+            color: #3D2325;
+            overflow-x: hidden;
+        }
+
+        .font-poetic {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 50px rgba(139, 30, 36, 0.08);
+        }
+
+        /* Hero Cinematic Gradient Overlay */
+        .hero-overlay {
+            background: linear-gradient(180deg,
+                    rgba(42, 10, 14, 0.62) 0%,
+                    rgba(92, 17, 21, 0.55) 55%,
+                    rgba(253, 246, 246, 0.98) 100%);
+        }
+
+        /* Polaroid Frame Effect */
+        .polaroid-frame {
+            background: #FFFFFF;
+            padding: 16px 16px 48px 16px;
+            box-shadow: 0 15px 35px rgba(92, 17, 21, 0.15), 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 25px 50px rgba(139, 30, 36, 0.22);
+        }
+
+        /* Floating Petals / Particles Canvas */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Envelope Seal Glow */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #A6262E, #6E1318);
+            box-shadow: 0 6px 20px rgba(139, 30, 36, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAF0EA;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D49A9A;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B1E24;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative selection:bg-mikasa-red selection:text-white">
+
+    <!-- Background Floating Petals Canvas -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Floating Ambient Music & Controls Bar -->
+    <nav
+        class="fixed top-4 left-4 right-4 z-50 flex justify-between items-center max-w-4xl mx-auto px-5 py-3 rounded-full glass-card">
+        <div class="flex items-center gap-2">
+            <span class="font-poetic font-bold text-lg text-mikasa-dark">إلى آلاء.. نور عيني</span>
+            <span class="text-mikasa-red text-xl animate-pulse">♥</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Music Toggle Button -->
+            <button id="music-toggle" onclick="toggleMusic()"
+                class="flex items-center gap-2 px-4 py-2 rounded-full bg-mikasa-red/10 hover:bg-mikasa-red/20 text-mikasa-red transition-all duration-300 text-xs sm:text-sm font-semibold cursor-pointer">
+                <span id="music-icon">🎵</span>
+                <span id="music-text">موسيقى هادئة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Full-Viewport Cinematic Video Hero Section -->
+    <header
+        class="relative w-full min-h-screen flex flex-col justify-center items-center text-center overflow-hidden px-4 pt-24 pb-16">
+
+        <!-- Animated Romantic Fallback Backdrop (Visible behind or if video file is not loaded yet) -->
+        <div id="hero-fallback-bg" class="absolute inset-0 w-full h-full bg-cover bg-center animate-slow-zoom z-0"
+            style="background-image: url('1.jpeg');"></div>
+
+        <!-- Ready-to-Use Background Video Element (Put hero-scarf.mp4 in same folder or choose via button) -->
+        <video id="hero-video" class="absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop playsinline
+            poster="1.jpeg">
+            <source src="2.mp4" type="video/mp4">
+        </video>
+
+        <!-- Soft Dark / Crimson Gradient Overlay for Clear Readability -->
+        <div class="absolute inset-0 hero-overlay z-10 pointer-events-none"></div>
+
+        <!-- Subtle Top-Left / Bottom-Right Video Picker Pill -->
+        <div class="absolute bottom-6 left-4 sm:left-8 z-30">
+            <label for="video-upload"
+                class="flex items-center gap-2 px-4 py-2 rounded-full bg-black/35 hover:bg-black/55 text-warm-cream/90 border border-white/25 backdrop-blur-md text-xs font-medium cursor-pointer transition-all shadow-lg">
+                <span>🎬</span>
+                <span id="video-upload-label">اختيار فيديو الخلفية (MP4)</span>
+            </label>
+            <input type="file" id="video-upload" accept="video/mp4,video/*" class="hidden"
+                onchange="previewCustomVideo(event)">
+        </div>
+
+        <!-- Hero Content Over Overlay -->
+        <div class="relative z-20 max-w-3xl mx-auto space-y-6 animate-fade-in">
+            <div
+                class="inline-block px-5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-warm-cream text-xs sm:text-sm font-medium tracking-wide shadow-sm">
+                رسالة اعتذار وحب.. ليكي لوحدك يا لولو
+            </div>
+
+            <h1 class="font-poetic text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight drop-shadow-md">
+                حقك عليا يا أجمل صدفة في عمري
+            </h1>
+
+            <!-- Heartfelt Mikasa Red Scarf Quote -->
+            <div
+                class="max-w-2xl mx-auto bg-black/25 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-7 shadow-xl">
+                <p class="font-poetic text-xl sm:text-2xl md:text-[26px] text-warm-cream leading-relaxed">
+                    "في الحكاية الأصلية شال ميكاسا كان ذكرى لفراق، بس معاكي إنتِ حبيت أغير معناه.. خليته رمز لوعد جديد
+                    إني أكون جنبك، أطمنك، وأصالحك على كل لحظة زعل عدت بينا. حقك عليا."
+                </p>
+            </div>
+
+            <!-- Smooth Scroll Down Button -->
+            <div class="pt-4">
+                <a href="#photo-memory"
+                    class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-mikasa-red/90 hover:bg-mikasa-red text-white text-sm font-semibold shadow-lg shadow-black/30 border border-white/20 transition-all duration-300 transform hover:translate-y-1">
+                    <span>اقرئي رسالتي ليكِ</span>
+                    <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 pt-12 pb-20 space-y-16">
+
+        <!-- Romantic Photo Frame Section (Mikasa Scarf Theme) -->
+        <section id="photo-memory" class="flex flex-col items-center space-y-6 pt-6">
+            <div class="text-center space-y-2 max-w-lg">
+                <span class="text-mikasa-red text-xs font-bold tracking-wider">لقطتنا المفضلة</span>
+                <h2 class="font-poetic text-3xl sm:text-4xl font-bold text-mikasa-dark">شال ميكاسا.. بنسختنا إحنا</h2>
+            </div>
+
+            <div class="relative group max-w-sm w-full">
+                <!-- Decorative Red Scarf Ribbon Accent -->
+                <div
+                    class="absolute -inset-2 bg-gradient-to-tr from-mikasa-red/30 via-rose-gold/30 to-transparent rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-700">
+                </div>
+
+                <!-- Polaroid Card -->
+                <div class="relative polaroid-frame rounded-2xl -rotate-1">
+                    <div
+                        class="relative overflow-hidden rounded-xl aspect-[3/4] bg-[#F5EBE9] flex items-center justify-center">
+                        <!-- Default Romantic Illustration / Placeholder with Upload Option -->
+                        <img id="couple-photo" src="1.jpeg" alt="صورتنا سوا"
+                            onerror="this.src='https://placehold.co/600x800/8B1E24/FAF3EE?text=صورتنا+الجميلة+سوا'"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+                        <!-- Subtle Warm Overlay -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none">
+                        </div>
+
+                        <!-- Change Photo Button -->
+                        <label for="photo-upload"
+                            class="absolute bottom-3 left-3 bg-white/90 hover:bg-white text-mikasa-dark text-xs font-semibold px-3.5 py-2 rounded-full shadow-md cursor-pointer transition-all flex items-center gap-1.5 backdrop-blur-sm">
+                            <span>📷</span>
+                            <span>اختيار صورتنا</span>
+                        </label>
+                        <input type="file" id="photo-upload" accept="image/*" class="hidden"
+                            onchange="previewCustomPhoto(event)">
+                    </div>
+
+                    <!-- Polaroid Handwritten Caption -->
+                    <div class="mt-4 text-center space-y-1">
+                        <p class="font-poetic text-2xl text-mikasa-dark font-bold">
+                            "شال ميكاسا.. بس بنسختنا إحنا، اللي نهايتها دايماً صلح وحب"
+                        </p>
+                        <p class="text-xs text-[#8C6467]">
+                            وعد إني أكون أمانك ودفئك في كل وقت.. حقك عليا ❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Envelope / Apology & Love Letter Section -->
+        <section id="letter-section" class="space-y-8">
+            <!-- Envelope Trigger Card (Shown before opening) -->
+            <div id="envelope-cover"
+                class="glass-card rounded-3xl p-8 sm:p-12 text-center space-y-6 transition-all duration-700">
+                <div class="w-20 h-20 mx-auto wax-seal rounded-full flex items-center justify-center text-white text-3xl animate-float cursor-pointer"
+                    onclick="openLetter()">
+                    💌
+                </div>
+                <div class="space-y-2">
+                    <h2 class="font-poetic text-3xl font-bold text-mikasa-dark">جواب مكتوب ليكِي من قلبي يا آلاء</h2>
+                    <p class="text-sm text-[#7A5356]">اضغطي على الظرف عشان تقرئي الكلام اللي جوايا</p>
+                </div>
+                <button onclick="openLetter()"
+                    class="px-8 py-3.5 rounded-full bg-mikasa-red hover:bg-mikasa-dark text-white font-semibold shadow-lg shadow-mikasa-red/30 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer">
+                    افتحي الجواب ✨
+                </button>
+            </div>
+
+            <!-- Actual Letter Content (Hidden initially, revealed smoothly) -->
+            <div id="letter-content"
+                class="hidden glass-card rounded-3xl p-7 sm:p-12 space-y-8 relative overflow-hidden">
+                <!-- Decorative Corner Accent -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-mikasa-red/5 rounded-bl-full pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-mikasa-red/5 rounded-tr-full pointer-events-none">
+                </div>
+
+                <!-- Apology Part -->
+                <div class="space-y-4 border-b border-mikasa-red/15 pb-8">
+                    <div class="flex items-center gap-2 text-mikasa-red">
+                        <span class="text-xl">🕊️</span>
+                        <span class="text-sm font-bold tracking-wider">أولاً.. اعتذار من القلب</span>
+                    </div>
+                    <h3 class="font-poetic text-3xl sm:text-4xl font-bold text-mikasa-dark">
+                        أنا آسف لو زعلتك في يوم يا لولو..
+                    </h3>
+                    <p class="font-poetic text-xl sm:text-2xl text-[#4A2B2D] leading-loose">
+                        يا أغلى إنسانة في حياتي، حقك عليا لو الهديه اتقدمت بطريقه وحشه انا اسف مليون مره بس عايزك تعرفي
+                        اني عمري مكنت اقصد اعمل كدا كان غصب عني والله ونفسي اجيبلك الدنيا كلها تحت رجلك يعيوني و مفيش
+                        حاجة في الدنيا تستاهل إني أشوف نظرة زعل في عينيكِ، ولا لحظة ضيق
+                        تمر على قلبك بسببي. لو كنت قصّرت أو اتصرفت بطريقة ضايقتك، فأنا بعتذرلك من كل قلبي. زعلك غالي
+                        عليا أوي، وراحتك وضحكتك هما أهم حاجة عندي في الدنيا دي كلها. حقك عليا يا ست البنات.
+                    </p>
+                </div>
+
+                <!-- Love Letter Part -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-center gap-2 text-mikasa-red">
+                        <span class="text-xl">❤️</span>
+                        <span class="text-sm font-bold tracking-wider">ثانياً.. جواب حب ليكِ</span>
+                    </div>
+                    <h3 class="font-poetic text-3xl sm:text-4xl font-bold text-mikasa-dark">
+                        إنتِ مش بس حبيبتي.. إنتِ بيتي وأماني
+                    </h3>
+                    <div class="font-poetic text-xl sm:text-2xl text-[#4A2B2D] leading-loose space-y-4">
+                        <p>
+                            من يوم ما دخلتي حياتي وكل حاجة فيها بقى ليها طعم ومعنى تاني. في وسط زحمة الدنيا وضغوطها،
+                            وجودك جنبي هو الحاجة الوحيدة اللي بتطمني وبتخليني أحس إني ملكت الدنيا وما فيها.
+                        </p>
+                        <p>
+                            مش شال أحمر وخلاص.. ده اعتذار متغلف بدفا، ووعد إني أكون دايماً السبب في راحتك مش زعلك. بوعدك
+                            إني هفضل دايماً سندك، وضهرك، والشخص اللي بيحاول يسعدك بكل ما يملك، ومش هسمح لأي حاجة تفرقنا
+                            أو تكسر فرحتنا أبداً.
+                        </p>
+                        <p class="text-mikasa-red font-bold pt-2">
+                            بحبك النهاردة، وبكرة، ولآخر العمر.. ❤️
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div
+                    class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-mikasa-red/15">
+                    <div class="text-center sm:text-right">
+                        <p class="text-xs text-[#8C6467]">المخلص لقلبك دائماً</p>
+                        <p class="font-poetic text-2xl font-bold text-mikasa-dark">حبيبك اللي بيعشقك</p>
+                    </div>
+
+                    <!-- Forgiveness Interactive Button -->
+                    <button id="forgive-btn" onclick="acceptApology()"
+                        class="px-7 py-3 rounded-full bg-gradient-to-r from-mikasa-red to-[#A82830] text-white font-semibold shadow-lg hover:shadow-mikasa-red/40 transition-all duration-300 transform hover:scale-105 cursor-pointer flex items-center gap-2">
+                        <span>صافي يا لبن؟</span>
+                        <span>🥺❤️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Celebration / Forgiveness Message Box (Hidden until button clicked) -->
+        <div id="forgive-response"
+            class="hidden glass-card rounded-3xl p-8 text-center space-y-4 border-2 border-mikasa-red/30 animate-fade-in">
+            <div class="text-5xl animate-bounce">🥰🌹</div>
+            <h3 class="font-poetic text-3xl font-bold text-mikasa-dark">
+                ربنا يخليكِي ليا يا آلاء يا أجمل نعمة في حياتي!
+            </h3>
+            <p class="text-[#5E3A3D] max-w-md mx-auto leading-relaxed">
+                ضحكتك دي بالدنيا كلها.. أوعدك الأيام الجاية كلها تكون حب وسعادة وبس. بحبك أوي!
+            </p>
+            <button onclick="spawnHeartBurst()"
+                class="mt-2 px-5 py-2 rounded-full bg-mikasa-red/10 text-mikasa-red text-sm font-semibold hover:bg-mikasa-red/20 transition cursor-pointer">
+                وزعي قلوووووب ❤️
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-8 text-xs text-[#8C6467]">
+        <p>صُنع بكل حب خصيصاً عشانك يا آلاء ♥</p>
+    </footer>
+
+    <audio id="background-music" src="3.mp3" loop preload="none"></audio>
+
+    <!-- Interactive Scripts (Video/Photo Upload, Petals Animation, Background Music, Letter Reveal) -->
+    <script>
+        // 0. Custom Local Video Background Loader (Allows user to select their MP4 scene directly in browser)
+        function previewCustomVideo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const videoEl = document.getElementById('hero-video');
+                const labelEl = document.getElementById('video-upload-label');
+                const videoURL = URL.createObjectURL(file);
+
+                videoEl.src = videoURL;
+                videoEl.load();
+                videoEl.play().catch(() => { });
+                labelEl.textContent = 'تغيير فيديو الخلفية';
+            }
+        }
+
+        // 1. Custom Photo Upload Handler (Allows user to easily load their exact generated photo)
+        function previewCustomPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById('couple-photo');
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 2. Open Letter Animation & Auto-Start Music if not playing
+        function openLetter() {
+            const cover = document.getElementById('envelope-cover');
+            const content = document.getElementById('letter-content');
+
+            cover.style.opacity = '0';
+            cover.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                cover.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.classList.add('animate-fade-in');
+                spawnHeartBurst();
+
+                if (backgroundMusic.paused) {
+                    toggleMusic();
+                }
+            }, 400);
+        }
+
+        // 3. Forgiveness Button Interaction
+        function acceptApology() {
+            const responseBox = document.getElementById('forgive-response');
+            const btn = document.getElementById('forgive-btn');
+
+            btn.innerHTML = '<span>أحلى صلح في الدنيا</span> <span>❤️✨</span>';
+            btn.classList.add('opacity-90');
+
+            responseBox.classList.remove('hidden');
+            responseBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            spawnHeartBurst();
+        }
+
+        // 4. Floating Petals & Hearts Canvas System
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(isHeart = false, x = null, y = null) {
+                this.x = x !== null ? x : Math.random() * canvas.width;
+                this.y = y !== null ? y : Math.random() * canvas.height - canvas.height;
+                this.size = isHeart ? (Math.random() * 12 + 10) : (Math.random() * 6 + 4);
+                this.speedY = isHeart ? -(Math.random() * 2.5 + 1.5) : (Math.random() * 1.2 + 0.5);
+                this.speedX = (Math.random() - 0.5) * 1.2;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.isHeart = isHeart;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+                const colors = ['#8B1E24', '#C84B52', '#E5989B', '#D49A9A'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.4;
+                this.rotation += this.rotationSpeed;
+
+                if (this.isHeart) {
+                    this.opacity -= 0.008;
+                } else if (this.y > canvas.height + 20) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                if (this.opacity <= 0) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                if (this.isHeart) {
+                    ctx.font = `${this.size}px serif`;
+                    ctx.fillText('♥', -this.size / 2, this.size / 2);
+                } else {
+                    // Soft rose petal shape
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Initialize ambient rose petals
+        for (let i = 0; i < 32; i++) {
+            particles.push(new Particle(false));
+        }
+
+        function spawnHeartBurst() {
+            for (let i = 0; i < 25; i++) {
+                const startX = (canvas.width / 2) + (Math.random() - 0.5) * 260;
+                const startY = (canvas.height / 2) + (Math.random() - 0.5) * 150;
+                particles.push(new Particle(true, startX, startY));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => !p.isHeart || p.opacity > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 5. Background Music Controls
+        const backgroundMusic = document.getElementById('background-music');
+        const musicText = document.getElementById('music-text');
+        const musicIcon = document.getElementById('music-icon');
+
+        function updateMusicControls() {
+            const isPlaying = !backgroundMusic.paused;
+            musicText.textContent = isPlaying ? 'إيقاف الموسيقى' : 'موسيقى هادئة';
+            musicIcon.textContent = isPlaying ? '🎶' : '🎵';
+        }
+
+        backgroundMusic.addEventListener('play', updateMusicControls);
+        backgroundMusic.addEventListener('pause', updateMusicControls);
+
+        function toggleMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play().catch(error => {
+                    console.error('تعذر تشغيل ملف الموسيقى:', error);
+                    musicText.textContent = 'تعذر تشغيل الموسيقى';
+                });
+            } else {
+                backgroundMusic.pause();
+            }
+        }
+    </script>
+</body>
+
+</html>

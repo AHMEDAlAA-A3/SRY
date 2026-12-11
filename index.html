@@ -170,8 +170,8 @@
             style="background-image: url('1.jpeg');"></div>
 
         <!-- Ready-to-Use Background Video Element (Put hero-scarf.mp4 in same folder or choose via button) -->
-        <video id="hero-video" class="absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop playsinline
-            poster="1.jpeg">
+        <video id="hero-video" class="absolute inset-0 w-full h-full object-contain sm:object-cover z-0" autoplay muted
+            loop playsinline poster="1.jpeg">
             <source src="2.mp4" type="video/mp4">
         </video>
 
@@ -387,7 +387,7 @@
         <p>صُنع بكل حب خصيصاً عشانك يا آلاء ♥</p>
     </footer>
 
-    <audio id="background-music" src="3.mp3" loop preload="none"></audio>
+    <audio id="background-music" src="3.mp3" autoplay loop preload="auto"></audio>
 
     <!-- Interactive Scripts (Video/Photo Upload, Petals Animation, Background Music, Letter Reveal) -->
     <script>
@@ -550,6 +550,15 @@
 
         backgroundMusic.addEventListener('play', updateMusicControls);
         backgroundMusic.addEventListener('pause', updateMusicControls);
+
+        backgroundMusic.play().catch(error => {
+            if (error.name === 'NotAllowedError') {
+                musicText.textContent = 'اضغطي لتشغيل الموسيقى';
+                return;
+            }
+            console.error('تعذر تشغيل ملف الموسيقى:', error);
+            musicText.textContent = 'تعذر تشغيل الموسيقى';
+        });
 
         function toggleMusic() {
             if (backgroundMusic.paused) {
